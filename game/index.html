@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windshore — Open World Adventure</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Crisp atmospheric title overlay over live orbiting island -->
+  <div id="title-overlay" class="overlay title-screen">
+    <div class="title-card">
+      <div class="title-eyebrow">OPEN WORLD EXPLORATION</div>
+      <h1 class="title-logo">WINDSHORE</h1>
+      <p class="title-tagline">Cross a sunlit archipelago on foot, Sky-Glider, or Wind-Skiff rover.<br/>Follow the coastal roads and restore the 5 Horizon Beacons.</p>
+      <button id="play-btn" class="primary-btn" type="button">Set Out</button>
+      <div class="title-controls">
+        <span><kbd>WASD</kbd> Move / Drive</span>
+        <span><kbd>F</kbd> Rover</span>
+        <span><kbd>Space</kbd> Jump / Glide</span>
+        <span><kbd>Shift</kbd> Sprint / Boost</span>
+        <span><kbd>M</kbd> World Map</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal diegetic HUD during gameplay -->
+  <div id="hud-root" class="hidden">
+    <!-- Top Compass Bar -->
+    <div id="compass-wrap">
+      <div id="compass-track"></div>
+      <div class="compass-center-pip"></div>
+    </div>
+
+    <!-- Top-Left Quest & Region Card -->
+    <div id="quest-panel" class="glass-panel">
+      <div class="quest-header">
+        <span class="quest-dot"></span>
+        <span id="quest-progress">1 / 5 Beacons</span>
+        <span class="quest-sep">·</span>
+        <span id="hud-region">Sunbreak Cove</span>
+      </div>
+      <div id="quest-title">Restore Saltwatch Lighthouse</div>
+      <div id="quest-sub">168m away · Follow the golden route</div>
+    </div>
+
+    <!-- Top-Right Compact Stats & Actions -->
+    <div id="top-right-panel">
+      <div class="stat-pill glass-panel">
+        <span class="stat-icon">◆</span>
+        <span id="hud-relics">0 / 16</span>
+      </div>
+      <div class="stat-pill glass-panel">
+        <span class="stat-label">SCORE</span>
+        <span id="hud-score">200</span>
+      </div>
+      <button id="btn-cycle-time" class="icon-btn glass-panel" type="button" title="Cycle Time of Day (T)">
+        ☀ <span id="time-label">Golden Hour</span>
+      </button>
+      <button id="btn-open-map" class="icon-btn glass-panel" type="button" title="Open World Map (M)">M</button>
+      <button id="btn-toggle-audio" class="icon-btn glass-panel" type="button" title="Toggle Audio (U)">🔊</button>
+    </div>
+
+    <!-- Floating 3D-Projected Objective Marker -->
+    <div id="world-objective-pin" class="obj-pin">
+      <div class="obj-diamond">◆</div>
+      <div id="world-objective-dist" class="obj-dist">150m</div>
+    </div>
+
+    <!-- Bottom-Left Circular Minimap -->
+    <div id="minimap-wrap" title="Click or press M for World Map">
+      <canvas id="minimap-canvas" width="220" height="220"></canvas>
+      <div class="minimap-ring"></div>
+      <div class="minimap-tag">MAP · M</div>
+    </div>
+
+    <!-- Bottom-Center Contextual Prompt -->
+    <div id="context-prompt" class="prompt-pill hidden"></div>
+
+    <!-- Bottom-Center Discovery / Objective Banner -->
+    <div id="discovery-banner" class="banner hidden">
+      <div id="banner-title">Sunbreak Cove</div>
+      <div id="banner-sub">New Region Discovered</div>
+    </div>
+
+    <!-- Bottom-Right Speedometer / Stamina / Controls -->
+    <div id="status-panel" class="glass-panel">
+      <div class="status-top">
+        <span id="mode-badge" class="mode-badge">ON FOOT</span>
+        <div class="speed-readout">
+          <span id="speed-value">0</span>
+          <span id="speed-unit">km/h</span>
+        </div>
+      </div>
+      <div class="gauge-row">
+        <span id="gauge-label">STAMINA</span>
+        <div class="gauge-track"><div id="gauge-fill"></div></div>
+      </div>
+      <div class="micro-keys">
+        <span><kbd>WASD</kbd> Move</span>
+        <span><kbd>F</kbd> Rover</span>
+        <span><kbd>Shift</kbd> Boost</span>
+        <span><kbd>Space</kbd> Glide</span>
+        <span><kbd>E</kbd> Beacon</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Interactive World Map Overlay -->
+  <div id="map-overlay" class="overlay map-screen hidden">
+    <div class="map-shell glass-panel">
+      <div class="map-header">
+        <div>
+          <div class="map-kicker">CARTOGRAPHY · WINDSHORE ARCHIPELAGO</div>
+          <div id="map-stats" class="map-stats">2/5 Beacons Lit · 5/16 Relics · 3/5 Regions</div>
+        </div>
+        <button id="close-map-btn" class="close-btn" type="button">Close (M)</button>
+      </div>
+      <div class="map-canvas-wrap">
+        <canvas id="world-map-canvas" width="960" height="580"></canvas>
+      </div>
+      <div class="map-legend">
+        <span><i class="dot lit"></i> Lit Beacon (Click to Fast Travel)</span>
+        <span><i class="dot unlit"></i> Unlit Beacon</span>
+        <span><i class="dot route"></i> Active Route</span>
+        <span><i class="dot relic"></i> Sun Relic</span>
+        <span><i class="dot rover"></i> Wind-Skiff Rover</span>
+        <span class="map-hint">Click anywhere on island to pin a route waypoint</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Overlay -->
+  <div id="victory-overlay" class="overlay victory-screen hidden">
+    <div class="title-card">
+      <div class="title-eyebrow">HORIZON RESTORED</div>
+      <h2 class="title-logo small">ALL 5 BEACONS LIT</h2>
+      <p id="victory-score" class="title-tagline">Score 1500 · Relics 10/16</p>
+      <div class="btn-row">
+        <button id="btn-keep-exploring" class="primary-btn" type="button">Keep Exploring</button>
+        <button id="btn-restart" class="secondary-btn" type="button">New Journey</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
