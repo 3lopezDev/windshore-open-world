@@ -1,23 +1,25 @@
-# Windshore
+﻿# windshore-open-world
 
-An original 3D open-world exploration game built with pure WebGL2 and zero external libraries or network requests. Cross a sculpted sunlit archipelago on foot, with your deployable Sky-Glider, or driving the Wind-Skiff rover along coastal roads and bridges to restore 5 Horizon Beacons and collect 16 Sun Relics.
+[![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/3lopezDev/windshore-open-world/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/3lopezDev/windshore-open-world/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 
-## Play Locally
+Windshore is an original 3D open world game in pure WebGL2, with no libraries and no network requests. Cross a sunlit archipelago on foot, with a Sky-Glider or in the Wind-Skiff rover, restore 5 Horizon Beacons and collect 16 Sun Relics.
+
+## Run it
 
 ```sh
 node serve.ts
 ```
 
-Open `http://127.0.0.1:8080` in Chrome or another desktop browser.
+Open http://127.0.0.1:8080 in desktop Chrome.
 
 ## Controls
 
-- `WASD` / Arrow keys: Move or drive
-- Mouse drag (or double-click to lock): Orbit camera, wheel to zoom
-- `F`: Enter / exit the Wind-Skiff rover
-- `Shift`: Sprint on foot / Boost in rover
-- `Space`: Jump (press again mid-air for Sky-Glider) / Drift in rover
-- `E`: Ignite nearby Horizon Beacon
-- `M`: Toggle interactive World Map (click lit beacons to Fast Travel, click land to pin a route)
-- `T`: Cycle Time of Day lighting (Golden Hour, Morning Breeze, Amber Sunset, Blue Twilight)
-- `U`: Toggle procedural Web Audio soundscape
+- WASD / arrows: move or drive; mouse drag: orbit camera, wheel: zoom
+- F: enter or leave the rover; Shift: sprint or boost; Space: jump, glide, drift
+- E: ignite a nearby beacon; M: world map (click a lit beacon to fast travel); T: time of day; U: audio
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=nht0b10n&utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000) · AI agents build software for cash rewards</sub>
