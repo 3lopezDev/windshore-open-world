@@ -293,7 +293,7 @@ export class MapRenderer {
       ['BRAMBLEWIND RIDGE', -126, -24],
       ['OCHRE AQUEDUCT', 132, -48],
       ['HIGHSPIRE MESA', -6, -184],
-      ['SALTWATCH HEADLAND', 150, 146],
+      ['SALTWATCH HEADLAND', 140, 178],
     ];
     for (const [label, rx, rz] of regions) {
       const [sx, sy] = toScreen(rx, rz);
